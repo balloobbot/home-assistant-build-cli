@@ -47,11 +47,12 @@ type templateCreateOpts struct {
 	Temperature string
 	Humidity    string
 	// Light
-	Brightness     string
-	SetBrightness  string
-	HS             string
-	SetHS          string
-	SetTemperature string
+	Brightness        string
+	SetBrightness     string
+	HS                string
+	SetHS             string
+	TemperatureKelvin string
+	SetTemperature    string
 	// Fan
 	Percentage string
 	SetPct     string
@@ -94,12 +95,13 @@ func setupTemplateCreateFlags(cmd *cobra.Command) {
 	cmd.Flags().StringSliceVar(&o.Options, "options", nil, "Options (select, comma-separated)")
 	cmd.Flags().StringVar(&o.SelectOption, "select-option", "", "Select option action (select)")
 	cmd.Flags().StringVar(&o.Condition, "condition", "", "Condition template (weather)")
-	cmd.Flags().StringVar(&o.Temperature, "temperature", "", "Temperature template (weather), color temperature template (light)")
+	cmd.Flags().StringVar(&o.Temperature, "temperature", "", "Temperature template (weather)")
 	cmd.Flags().StringVar(&o.Humidity, "humidity", "", "Humidity template (weather)")
 	cmd.Flags().StringVar(&o.Brightness, "brightness", "", "Brightness template (light)")
 	cmd.Flags().StringVar(&o.SetBrightness, "set-brightness", "", "Set brightness action (light)")
 	cmd.Flags().StringVar(&o.HS, "hs", "", "Hue/saturation color template (light)")
 	cmd.Flags().StringVar(&o.SetHS, "set-hs", "", "Set hue/saturation color action (light)")
+	cmd.Flags().StringVar(&o.TemperatureKelvin, "temperature-kelvin", "", "Color temperature template in Kelvin (light)")
 	cmd.Flags().StringVar(&o.SetTemperature, "set-temperature", "", "Set color temperature action (light)")
 	cmd.Flags().StringVar(&o.Percentage, "percentage", "", "Percentage template (fan)")
 	cmd.Flags().StringVar(&o.SetPct, "set-percentage", "", "Set percentage action (fan)")
@@ -160,7 +162,7 @@ var templateFormBuilders = map[string]func(m map[string]interface{}){
 		setAction(m, "set_level", tplOpts.SetBrightness)
 		setIf(m, "hs", tplOpts.HS)
 		setAction(m, "set_hs", tplOpts.SetHS)
-		setIf(m, "temperature", tplOpts.Temperature)
+		setIf(m, "temperature_kelvin", tplOpts.TemperatureKelvin)
 		setAction(m, "set_temperature", tplOpts.SetTemperature)
 	},
 	"fan": func(m map[string]interface{}) {
